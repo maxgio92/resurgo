@@ -213,9 +213,12 @@ func TestDetectPrologues_Go(t *testing.T) {
 		name:      "amd64/optimized",
 		goarch:    "amd64",
 		buildArgs: nil,
+		// The Go compiler keeps a frame pointer on amd64, so compiled code has
+		// no frameless prologue to find. Older toolchains matched one only in
+		// hand-written runtime assembly. The byte-level cases above cover the
+		// no-frame-pointer pattern.
 		minCounts: map[resurgo.PrologueType]int{
-			resurgo.PrologueClassic:        1,
-			resurgo.PrologueNoFramePointer: 1,
+			resurgo.PrologueClassic: 1,
 		},
 	}, {
 		name:      "amd64/unoptimized",
